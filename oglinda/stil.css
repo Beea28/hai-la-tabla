@@ -60,6 +60,8 @@ body.telefon {
 
 /* ---------- Camera de așteptare ---------- */
 .pachet-lobby { display: grid; gap: 1vh; }
+.adauga-bot { display: grid; gap: 1vh; }
+.og-nivel { font-size: 0.6em; font-weight: 800; color: var(--slab); background: #fff; border: 2px solid var(--linie); border-radius: 999px; padding: 0.05em 0.6em; }
 .pachet-grila { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
 
 /* ---------- Masa de joc ---------- */

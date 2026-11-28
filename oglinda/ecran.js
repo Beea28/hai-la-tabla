@@ -67,6 +67,7 @@ function randeazaMasa() {
       <div class="og-cap">
         <span class="av-cerc" style="--c:${j.culoare}">${j.avatar}</span>
         <span class="og-nume">${esc(j.nume)}</span>
+        ${j.bot ? `<span class="og-nivel">${(NIVELURI_OG[j.nivel] || NIVELURI_OG.greu).nume}</span>` : ''}
         ${j === activ && S.faza === 'joc' ? '<span class="og-eticheta">🪞 la rând</span>' : ''}
         <span class="og-scor">a descoperit <b>${a ? deschise(a) : 0}/${MANA}</b></span>
       </div>
@@ -215,13 +216,21 @@ async function tura(j) {
   trimiteTuturor(j, { durata: TURA_MS, sfarsit, ultima: O.bonus });
   const sari = butonSari('⏭ Sari peste tura lui');
   sari.apasat.then(() => opresteAscultarea(null));
-  asteptTura = true;
-  const act = await asculta((x, m, fin) => {
-    if (x !== j || m.t !== 'actiune' || !eCheie(x, m)) return;
-    const r = valideaza(j, m);
-    if (r) fin(r);
-  }, j.online ? TURA_MS : 10000);
-  asteptTura = false;
+  let act;
+  if (j.bot) {
+    // calculatorul „se gândește” puțin, ca să se vadă ce face
+    banner(`🤖 ${nh(j)} se gândește…`);
+    await pauza(d(1600));
+    act = valideaza(j, decizieCalculator(stareCalculator(j), j.nivel));
+  } else {
+    asteptTura = true;
+    act = await asculta((x, m, fin) => {
+      if (x !== j || m.t !== 'actiune' || !eCheie(x, m)) return;
+      const r = valideaza(j, m);
+      if (r) fin(r);
+    }, j.online ? TURA_MS : 10000);
+    asteptTura = false;
+  }
   sari.scoate();
   timpBara(0);
   if (!act) {
@@ -235,7 +244,21 @@ async function tura(j) {
   else await schimb(j, act);
 }
 
+// ce știe calculatorul: doar mâna lui și ce e public
+function stareCalculator(j) {
+  const a = adversar(j);
+  return {
+    eu: mana(j),
+    adv: mana(a).map((k) => (k.deschisa ? { c: k.c, v: k.v } : null)),
+    istoric: O.istoric,
+    idEu: j.id,
+    idAdv: a.id,
+    folosiri: O.folosiri[j.id] || {},
+  };
+}
+
 function valideaza(j, m) {
+  if (!m) return null;
   if (m.tip === 'intrebare') {
     const q = INTREBARI.find((x) => x.id === m.q);
     if (!q || !paramValid(q, m.p)) return null;
@@ -288,7 +311,10 @@ async function ghicire(j, a, { c, v }) {
   await anunt({ emoji: '❌', titlu: 'Greșit!', text: `${nh(a)} nu are ${n.emoji} <b>${esc(n.nume)}</b>. Acum ${nh(a)} alege o carte de-a lui ${nh(j)} care se deschide.`, durata: 2800, stil: 'rosu', sunet: SUNET.rau });
   const ascunse = mana(j).map((k, x) => (k.deschisa ? -1 : x)).filter((x) => x >= 0);
   let idx = ascunse[0];
-  if (ascunse.length > 1) {
+  if (ascunse.length > 1 && a.bot) {
+    await pauza(d(1200)); // calculatorul alege și el pe nevăzute
+    idx = alegeUnul(ascunse);
+  } else if (ascunse.length > 1) {
     banner(`${nh(a)} alege ce carte a lui ${nh(j)} se deschide`);
     const sfarsit = Date.now() + SLOT_MS;
     timpBara(SLOT_MS);
@@ -337,6 +363,16 @@ async function terminaJoc(rez) {
 }
 
 // ================= Pornire =================
+JOC.etichetaBot = (j) => `calculator · ${(NIVELURI_OG[j.nivel] || NIVELURI_OG.greu).nume}`;
+$('#butoane-bot').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-nivel]');
+  if (!b || !NIVELURI_OG[b.dataset.nivel]) return;
+  if (S.jucatori.length < JOC.maxJucatori && !S.jucatori.some((j) => j.bot)) adaugaBot('Calculatorul', '🤖', b.dataset.nivel);
+});
+JOC.randeazaSetari = () => {
+  const blocat = S.jucatori.some((j) => j.bot) || S.jucatori.length >= JOC.maxJucatori;
+  for (const b of $$('#butoane-bot button')) b.disabled = blocat;
+};
 $('#pachet-lobby').innerHTML = `<p class="eticheta">Pachetul: 20 de cărți</p><div class="pachet-grila">${pachetComplet().map((k) => carteHtml(k, 'mini')).join('')}</div>`;
 $('#buton-carti').addEventListener('click', () => {
   $('#final').hidden = true;

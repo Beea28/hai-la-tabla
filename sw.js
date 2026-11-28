@@ -1,7 +1,7 @@
 // Service worker: paginile se incarca repede si pot fi „instalate” pe ecranul principal.
 // Jocul in sine are nevoie de internet (legatura dintre telefoane si laptop).
 
-const CACHE = 'hai-la-tabla-v7';
+const CACHE = 'hai-la-tabla-v8';
 const FISIERE = [
   './',
   'index.html',
@@ -62,6 +62,7 @@ const FISIERE = [
   'oglinda/telefon.html',
   'oglinda/stil.css',
   'oglinda/carti.js',
+  'oglinda/calculator.js',
   'oglinda/ecran.js',
   'oglinda/telefon.js',
   'oglinda/manifest.webmanifest',
