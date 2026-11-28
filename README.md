@@ -68,6 +68,20 @@ Moduri: **Clasic** (tablă 10×10, câte 3 avioane) sau **Rapid** (8×8, câte 2
 
 Calculatorul vede doar ce e pe ecran (unde s-a tras și ce a ieșit), nu avioanele ascunse. Regulile lui sunt în `avioane/calculator.js`.
 
+### 🪞 Oglinda (2 jucători) – versiune de început (MVP)
+**Link:** https://beea28.github.io/hai-la-tabla/oglinda/
+
+Joc de deducție cu cărți-mâncare. Pachetul are 20 de cărți: Fructe, Legume, Dulciuri și Patiserie, cu valori de la 1 la 5. Fiecare primește 5 cărți secrete pe telefon, iar restul rămân în pachet.
+
+La rândul tău (45 de secunde) faci o singură acțiune:
+- **Întrebare** din meniu: câte cărți de culoarea X ai, ai vreo carte cu valoarea N, suma cărților de culoarea X, câte cărți ai peste 3, cea mai mare valoare. Răspund **amândoi**, calculat automat. Fiecare tip de întrebare se poate pune de cel mult 2 ori de fiecare jucător.
+- **Ghicire**: numești o carte exactă. Dacă e a lui, se deschide. Dacă nu, adversarul alege pe nevăzute una de-a ta și se deschide.
+- **Schimb**: arunci o carte nedeschisă cu fața în jos (iese din joc) și tragi alta din pachet.
+
+Câștigă primul care deschide toate cele 5 cărți ale celuilalt. Dacă termină primul cel care a început, celălalt mai are o tură; dacă termină și el, e egalitate. Pe telefon ai mâna, acțiunile, **carnetul** (grila de 20 de cărți, pe care o completezi singur: ✗ / ? / ✓) și istoricul.
+
+Față de plan, laptopul este arbitrul (ca la Avioanele): el ține ambele mâini și decide fiecare mutare, iar telefoanele trimit doar acțiuni. Nu e nevoie de server sau de Firebase.
+
 ## Bine de știut
 - Laptopul și telefoanele au nevoie de internet (pot fi pe Wi-Fi diferite sau pe date mobile).
 - Dacă un telefon se blochează sau pierde semnalul, se reconectează singur. Dacă dai refresh pe laptop, apare „Continuă jocul”.

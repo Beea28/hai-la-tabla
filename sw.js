@@ -1,7 +1,7 @@
 // Service worker: paginile se incarca repede si pot fi „instalate” pe ecranul principal.
 // Jocul in sine are nevoie de internet (legatura dintre telefoane si laptop).
 
-const CACHE = 'hai-la-tabla-v6';
+const CACHE = 'hai-la-tabla-v7';
 const FISIERE = [
   './',
   'index.html',
@@ -55,6 +55,18 @@ const FISIERE = [
   'avioane/manifest.webmanifest',
   'avioane/icons/icon-192.png',
   'avioane/icons/apple-touch-icon.png',
+  // Oglinda
+  'oglinda/',
+  'oglinda/index.html',
+  'oglinda/ecran.html',
+  'oglinda/telefon.html',
+  'oglinda/stil.css',
+  'oglinda/carti.js',
+  'oglinda/ecran.js',
+  'oglinda/telefon.js',
+  'oglinda/manifest.webmanifest',
+  'oglinda/icons/icon-192.png',
+  'oglinda/icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {

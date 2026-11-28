@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Oglinda – joc de deducție pentru 2</title>
+  <meta name="description" content="Oglinda, joc de deducție pentru 2 jucători: masa se vede pe laptop sau TV, fiecare își ține cărțile secrete pe telefon.">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Oglinda">
+  <script>
+    // linkul din codul QR (?cod=ABCD) duce direct la telefon
+    if (new URLSearchParams(location.search).get('cod')) location.replace('telefon.html' + location.search);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comun.css">
+  <link rel="stylesheet" href="../comun/pagina.css">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body class="pagina">
+  <main>
+    <nav class="meniu" aria-label="Jocuri">
+      <a href="../">🎮 Toate jocurile</a>
+      <a href="../tabla/">⚄ Hai la Tablă!</a>
+      <a href="../tomapan/">✍️ Țomapan</a>
+      <a href="../avioane/">✈️ Avioanele</a>
+      <a href="./" aria-current="page">🪞 Oglinda</a>
+    </nav>
+
+    <section class="erou">
+      <h1 class="logo"><span class="zar-logo">🪞</span>Oglin<b>da</b></h1>
+      <p>Joc de deducție pentru 2 jucători. Fiecare are 5 cărți secrete pe telefon, iar masa se vede pe laptop sau TV. Câștigă primul care descoperă toate cărțile celuilalt. O partidă durează 10–15 minute.</p>
+    </section>
+
+    <section class="alegeri">
+      <a class="alegere" href="ecran.html">
+        <span class="mare">📺</span>
+        <h2>Ecranul mare</h2>
+        <p>Deschide pe laptop sau TV. Aici apar masa, cărțile deschise și istoricul.</p>
+        <span class="buton principal">Pornește jocul</span>
+      </a>
+      <form class="alegere" action="telefon.html" method="get">
+        <span class="mare">📱</span>
+        <h2>Sunt jucător</h2>
+        <p>Scrie codul de 4 litere de pe ecranul mare (sau scanează codul QR).</p>
+        <div class="cod-rand">
+          <input name="cod" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="COD" required aria-label="Codul camerei">
+          <button class="buton principal" type="submit">Intră</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="cum">
+      <h2>Cum se joacă</h2>
+      <div class="pasi">
+        <div class="pas"><b>1 · 🃏</b><span>Pachetul are 20 de cărți: fructe, legume, dulciuri și patiserie, cu valori de la 1 la 5. Fiecare primește 5, pe telefon.</span></div>
+        <div class="pas"><b>2 · 🪞</b><span>Întrebare: alegi din meniu (de ex. „Câte fructe ai?”) și răspundeți amândoi, automat. Fiecare întrebare se poate pune de cel mult 2 ori.</span></div>
+        <div class="pas"><b>3 · 🎯</b><span>Ghicire: numești o carte exactă. Ai nimerit? Se deschide. Ai greșit? Celălalt alege una de-a ta, pe nevăzute, și se deschide.</span></div>
+        <div class="pas"><b>4 · 🔄</b><span>Schimb: arunci o carte cu fața în jos și tragi alta din pachet. Îi strici deducțiile adversarului.</span></div>
+      </div>
+      <p class="slab"><b>📓 Carnetul</b> de pe telefon e grila celor 20 de cărți, unde îți notezi singur ce crezi: ✗ nu o are, ? poate, ✓ sigur o are. Telefonul nu face deducțiile în locul tău.</p>
+      <p class="slab"><b>🏆 Finalul:</b> câștigă primul care deschide toate cele 5 cărți ale celuilalt. Dacă termină primul cel care a început, celălalt mai are o tură; dacă termină și el, e egalitate.</p>
+    </section>
+
+    <footer>Laptopul și telefoanele au nevoie de internet (Wi-Fi sau date mobile). Nu se salvează nimic despre voi.</footer>
+  </main>
+  <script>
+    document.querySelector('input[name="cod"]').addEventListener('input', (e) => {
+      e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+    });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
+  </script>
+</body>
+</html>
