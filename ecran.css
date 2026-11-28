@@ -630,6 +630,7 @@ body.ecran {
   font-size: 1.2rem;
 }
 .unealta:hover { background: #fff; }
+a.unealta { display: grid; place-items: center; text-decoration: none; }
 .buton-sari {
   position: fixed;
   bottom: 14px;

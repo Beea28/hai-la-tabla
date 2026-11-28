@@ -324,6 +324,7 @@ function pornesteTelecomanda() {
     arataIntrare();
     if (st.cod.length === 4) $('#in-nume').focus();
   }
+  window.paginaPornita?.();
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
 }

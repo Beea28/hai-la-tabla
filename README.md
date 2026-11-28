@@ -2,10 +2,13 @@
 
 Joc de tablă gratuit pentru 2–6 jucători. Tabla se vede pe **laptop sau TV**, iar fiecare jucător folosește **telefonul ca telecomandă**. Totul merge din browser (Chrome, Safari, Edge, Firefox), fără conturi și fără instalări.
 
-**Link:** https://beea28.github.io/hai-la-tabla/
+**Meniul cu toate jocurile:** https://beea28.github.io/hai-la-tabla/
+De acolo alegi unul dintre cele trei jocuri: **Hai la Tablă!**, **Țomapan** sau **Avioanele**. Pe pagina fiecărui joc, sus, e un meniu cu care treci de la un joc la altul.
+
+**Hai la Tablă!:** https://beea28.github.io/hai-la-tabla/tabla/
 
 ## Cum se joacă
-1. Pe laptop deschizi linkul → „Ecranul mare”. Apar un cod QR și un cod de 4 litere.
+1. Pe laptop deschizi linkul, iar la Hai la Tablă! apeși „Pornește pe laptop” (sau „Ecranul mare” pe pagina jocului). Apar un cod QR și un cod de 4 litere.
 2. Fiecare jucător scanează codul QR cu telefonul (sau intră pe link și scrie codul), își scrie numele și își alege un personaj.
 3. Alegi cât de lung să fie jocul (Scurt / Mediu / Lung) și apeși „Începe jocul” (pe laptop sau pe telefonul primului jucător).
 4. Pe rând, fiecare aruncă zarul de pe telefon. Pionul merge pe tablă, iar căsuțele colorate au surprize:
@@ -65,9 +68,25 @@ Moduri: **Clasic** (tablă 10×10, câte 3 avioane) sau **Rapid** (8×8, câte 2
 
 Calculatorul vede doar ce e pe ecran (unde s-a tras și ce a ieșit), nu avioanele ascunse. Regulile lui sunt în `avioane/calculator.js`.
 
+### 🪞 Oglinda (2 jucători) – versiune de început (MVP)
+**Link:** https://beea28.github.io/hai-la-tabla/oglinda/
+
+Joc de deducție cu cărți-mâncare. Pachetul are 20 de cărți: Fructe, Legume, Dulciuri și Patiserie, cu valori de la 1 la 5. Fiecare primește 5 cărți secrete pe telefon, iar restul rămân în pachet.
+
+La rândul tău (45 de secunde) faci o singură acțiune:
+- **Întrebare** din meniu: câte cărți de culoarea X ai, ai vreo carte cu valoarea N, suma cărților de culoarea X, câte cărți ai peste 3, cea mai mare valoare. Răspund **amândoi**, calculat automat. Fiecare tip de întrebare se poate pune de cel mult 2 ori de fiecare jucător.
+- **Ghicire**: numești o carte exactă. Dacă e a lui, se deschide. Dacă nu, adversarul alege pe nevăzute una de-a ta și se deschide.
+- **Schimb**: arunci o carte nedeschisă cu fața în jos (iese din joc) și tragi alta din pachet.
+
+Câștigă primul care deschide toate cele 5 cărți ale celuilalt. Dacă termină primul cel care a început, celălalt mai are o tură; dacă termină și el, e egalitate. Pe telefon ai mâna, acțiunile, **carnetul** (grila de 20 de cărți, pe care o completezi singur: ✗ / ? / ✓) și istoricul.
+
+Față de plan, laptopul este arbitrul (ca la Avioanele): el ține ambele mâini și decide fiecare mutare, iar telefoanele trimit doar acțiuni. Nu e nevoie de server sau de Firebase.
+
 ## Bine de știut
 - Laptopul și telefoanele au nevoie de internet (pot fi pe Wi-Fi diferite sau pe date mobile).
 - Dacă un telefon se blochează sau pierde semnalul, se reconectează singur. Dacă dai refresh pe laptop, apare „Continuă jocul”.
+- Dacă închizi pagina de pe laptop sau apeși 🏠 (jos în stânga), jocul se oprește de tot. Data viitoare începi un joc nou, cu setările de la început. La 🏠, telefoanele primesc mesajul că jocul s-a oprit.
+- Dacă după o actualizare a site-ului pagina nu pornește corect, se reîncarcă singură o dată. Dacă nici așa nu merge, apare un buton „Încarcă din nou”.
 - Dacă cineva nu răspunde, laptopul poate arunca zarul în locul lui (buton sau tasta Spațiu).
 - Pe Android și iPhone, din meniul browserului → „Adaugă pe ecranul principal”, ca să apară ca aplicație.
 
@@ -81,7 +100,8 @@ Calculatorul vede doar ce e pe ecran (unde s-a tras și ce a ieșit), nu avioane
 Textele (provocări, dileme, avatare) sunt în `continut.js` și se pot completa ușor.
 
 ### Cum sunt organizate fișierele
-- Rădăcina: Hai la Tablă! (`ecran.*`, `telefon.*`, `continut.js`), plus ce folosesc toate jocurile: `retea.js`, `sunet.js`, `comun.css`, `lib/`.
+- `index.html`: meniul cu toate jocurile. `tabla/index.html`: pagina de început a lui Hai la Tablă!.
+- Rădăcina: Hai la Tablă! (`ecran.*`, `telefon.*`, `continut.js`), plus ce folosesc toate jocurile: `retea.js`, `sunet.js`, `comun.css`, `lib/`. Fișierele lui Hai la Tablă au rămas în rădăcină, ca să meargă în continuare codurile QR și linkurile vechi.
 - `comun/`: partea comună pentru Țomapan și Avioanele: camera, jucătorii, reconectarea, anunțurile, salvarea și podiumul (`gazda.js` pe ecranul mare, `telecomanda.js` pe telefon, `baza.js` pentru amândouă).
 - `tomapan/` și `avioane/`: fiecare joc are `index.html` (pagina de start), `ecran.html/.js`, `telefon.html/.js`, `stil.css`, iconițele lui și regulile (`tomapan/reguli.js`, `avioane/avion.js`).
 - Fiecare joc folosește alt „canal” pe serverele MQTT (`data-canal` la `retea.js`), ca să nu se amestece camerele între jocuri.

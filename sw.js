@@ -1,7 +1,7 @@
 // Service worker: paginile se incarca repede si pot fi „instalate” pe ecranul principal.
 // Jocul in sine are nevoie de internet (legatura dintre telefoane si laptop).
 
-const CACHE = 'hai-la-tabla-v4';
+const CACHE = 'hai-la-tabla-v7';
 const FISIERE = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const FISIERE = [
   'continut.js',
   'retea.js',
   'sunet.js',
+  'pornire-sigura.js',
   'ecran.js',
   'telefon.js',
   'lib/mqtt.min.js',
@@ -21,6 +22,8 @@ const FISIERE = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
+  'tabla/',
+  'tabla/index.html',
   // partea comuna pentru Tomapan si Avioanele
   'comun/baza.js',
   'comun/gazda.js',
@@ -52,6 +55,18 @@ const FISIERE = [
   'avioane/manifest.webmanifest',
   'avioane/icons/icon-192.png',
   'avioane/icons/apple-touch-icon.png',
+  // Oglinda
+  'oglinda/',
+  'oglinda/index.html',
+  'oglinda/ecran.html',
+  'oglinda/telefon.html',
+  'oglinda/stil.css',
+  'oglinda/carti.js',
+  'oglinda/ecran.js',
+  'oglinda/telefon.js',
+  'oglinda/manifest.webmanifest',
+  'oglinda/icons/icon-192.png',
+  'oglinda/icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {
@@ -71,9 +86,16 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  // intai internetul (ca actualizarile sa apara imediat), apoi copia salvata
+  // intai internetul (ca actualizarile sa apara imediat), apoi copia salvata.
+  // „no-cache”: browserul intreaba mereu site-ul daca fisierul s-a schimbat, ca sa nu amestece
+  // fisiere vechi din memorie cu fisiere noi (asa ramanea pagina blocata dupa o actualizare)
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request.url, {
+      cache: 'no-cache',
+      credentials: 'same-origin',
+      // la deschiderea unei pagini, redirectionarile (ex. /tomapan -> /tomapan/) le face browserul
+      redirect: e.request.mode === 'navigate' ? 'manual' : 'follow',
+    })
       .then((r) => {
         if (r.ok) {
           const copie = r.clone();
