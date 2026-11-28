@@ -2,10 +2,13 @@
 
 Joc de tablă gratuit pentru 2–6 jucători. Tabla se vede pe **laptop sau TV**, iar fiecare jucător folosește **telefonul ca telecomandă**. Totul merge din browser (Chrome, Safari, Edge, Firefox), fără conturi și fără instalări.
 
-**Link:** https://beea28.github.io/hai-la-tabla/
+**Meniul cu toate jocurile:** https://beea28.github.io/hai-la-tabla/
+De acolo alegi unul dintre cele trei jocuri: **Hai la Tablă!**, **Țomapan** sau **Avioanele**. Pe pagina fiecărui joc, sus, e un meniu cu care treci de la un joc la altul.
+
+**Hai la Tablă!:** https://beea28.github.io/hai-la-tabla/tabla/
 
 ## Cum se joacă
-1. Pe laptop deschizi linkul → „Ecranul mare”. Apar un cod QR și un cod de 4 litere.
+1. Pe laptop deschizi linkul, iar la Hai la Tablă! apeși „Pornește pe laptop” (sau „Ecranul mare” pe pagina jocului). Apar un cod QR și un cod de 4 litere.
 2. Fiecare jucător scanează codul QR cu telefonul (sau intră pe link și scrie codul), își scrie numele și își alege un personaj.
 3. Alegi cât de lung să fie jocul (Scurt / Mediu / Lung) și apeși „Începe jocul” (pe laptop sau pe telefonul primului jucător).
 4. Pe rând, fiecare aruncă zarul de pe telefon. Pionul merge pe tablă, iar căsuțele colorate au surprize:
@@ -81,7 +84,8 @@ Calculatorul vede doar ce e pe ecran (unde s-a tras și ce a ieșit), nu avioane
 Textele (provocări, dileme, avatare) sunt în `continut.js` și se pot completa ușor.
 
 ### Cum sunt organizate fișierele
-- Rădăcina: Hai la Tablă! (`ecran.*`, `telefon.*`, `continut.js`), plus ce folosesc toate jocurile: `retea.js`, `sunet.js`, `comun.css`, `lib/`.
+- `index.html`: meniul cu toate jocurile. `tabla/index.html`: pagina de început a lui Hai la Tablă!.
+- Rădăcina: Hai la Tablă! (`ecran.*`, `telefon.*`, `continut.js`), plus ce folosesc toate jocurile: `retea.js`, `sunet.js`, `comun.css`, `lib/`. Fișierele lui Hai la Tablă au rămas în rădăcină, ca să meargă în continuare codurile QR și linkurile vechi.
 - `comun/`: partea comună pentru Țomapan și Avioanele: camera, jucătorii, reconectarea, anunțurile, salvarea și podiumul (`gazda.js` pe ecranul mare, `telecomanda.js` pe telefon, `baza.js` pentru amândouă).
 - `tomapan/` și `avioane/`: fiecare joc are `index.html` (pagina de start), `ecran.html/.js`, `telefon.html/.js`, `stil.css`, iconițele lui și regulile (`tomapan/reguli.js`, `avioane/avion.js`).
 - Fiecare joc folosește alt „canal” pe serverele MQTT (`data-canal` la `retea.js`), ca să nu se amestece camerele între jocuri.

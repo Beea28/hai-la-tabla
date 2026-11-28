@@ -1,7 +1,74 @@
-/* Pagina de început a fiecărui joc (Țomapan, Avioanele) */
-body.pagina { min-height: 100dvh; }
+/* Meniul cu jocurile și pagina de început a fiecărui joc */
+body.pagina {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255, 255, 255, 0.6) 0 9%, transparent 10%),
+    radial-gradient(circle at 90% 85%, rgba(255, 255, 255, 0.45) 0 12%, transparent 13%),
+    linear-gradient(160deg, #ffe8cc 0%, #ffd6e0 45%, #d7e9ff 100%);
+}
+
+/* meniul de sus, același pe toate paginile */
+.meniu { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.meniu a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow: var(--umbra-mica);
+  white-space: nowrap;
+}
+.meniu a:hover { background: #fff; }
+.meniu a[aria-current="page"] { background: #fff; border-color: var(--accent); color: var(--accent); }
+@media (max-width: 560px) {
+  /* pe telefon meniul se derulează într-un singur rând */
+  .meniu { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+  .meniu::-webkit-scrollbar { display: none; }
+}
+
+/* cartonașele jocurilor din meniul principal */
+.jocuri { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.joc-card {
+  --a: var(--accent);
+  --ai: var(--accent-inchis);
+  background: #fff;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--umbra);
+  border-top: 8px solid var(--a);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jc-sus { display: flex; gap: 14px; align-items: center; color: var(--text); text-decoration: none; }
+.jc-sus img { width: 76px; height: 76px; border-radius: 20px; flex: none; }
+.jc-sus h2 { font-size: 1.7rem; }
+.jc-info { color: var(--slab); font-weight: 800; font-size: 0.95rem; }
+.jc-info span { white-space: nowrap; }
+.joc-card > p { color: var(--slab); font-weight: 700; }
+.jc-butoane { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.jc-butoane .buton { font-size: 1rem; }
+.joc-card .buton.principal { background: var(--a); box-shadow: 0 5px 0 var(--ai); }
+.alatura { background: rgba(255, 255, 255, 0.85); border-radius: 28px; padding: 22px; display: grid; gap: 12px; justify-items: center; text-align: center; }
+.alatura h2 { font-size: 1.6rem; }
+.alatura p { color: var(--slab); font-weight: 700; }
+.alatura input {
+  font: inherit; font-family: var(--font-titlu); font-weight: 800; font-size: 1.6rem;
+  text-transform: uppercase; letter-spacing: 0.25em; text-align: center; padding: 10px; border-radius: 16px;
+  border: 3px solid var(--linie); outline: none; width: 100%; max-width: 260px;
+}
+.alatura input:focus { border-color: var(--accent); }
+.alatura-butoane { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.alatura-butoane .buton { font-size: 1rem; }
+@media (max-width: 560px) {
+  /* pe telefon de obicei intri ca jucător: căsuța pentru cod vine înaintea jocurilor */
+  .pagina .meniu { order: -3; }
+  .pagina .erou { order: -2; }
+  .pagina .alatura { order: -1; }
+}
 .pagina main { max-width: 980px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px 40px; display: grid; gap: 26px; }
-.pagina .inapoi { justify-self: start; color: var(--slab); font-weight: 800; text-decoration: none; background: rgba(255, 255, 255, 0.8); border-radius: 999px; padding: 6px 14px; }
 .pagina .erou { text-align: center; display: grid; gap: 10px; justify-items: center; }
 .pagina .erou .logo { font-size: clamp(2.6rem, 9vw, 4.6rem); }
 .pagina .erou p { font-size: clamp(1.05rem, 3.6vw, 1.3rem); font-weight: 700; color: var(--slab); max-width: 680px; }

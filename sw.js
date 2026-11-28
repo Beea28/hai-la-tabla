@@ -1,7 +1,7 @@
 // Service worker: paginile se incarca repede si pot fi „instalate” pe ecranul principal.
 // Jocul in sine are nevoie de internet (legatura dintre telefoane si laptop).
 
-const CACHE = 'hai-la-tabla-v4';
+const CACHE = 'hai-la-tabla-v5';
 const FISIERE = [
   './',
   'index.html',
@@ -21,6 +21,8 @@ const FISIERE = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/apple-touch-icon.png',
+  'tabla/',
+  'tabla/index.html',
   // partea comuna pentru Tomapan si Avioanele
   'comun/baza.js',
   'comun/gazda.js',

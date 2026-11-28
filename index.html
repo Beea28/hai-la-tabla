@@ -3,119 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hai la Tablă! – joc de societate cu telefoanele</title>
-  <meta name="description" content="Joc de tablă gratuit pentru 2–6 jucători: tabla se vede pe laptop sau TV, iar fiecare folosește telefonul ca telecomandă.">
+  <title>Jocuri cu telefoanele – Hai la Tablă!, Țomapan, Avioanele</title>
+  <meta name="description" content="Jocuri de societate gratuite: tabla se vede pe laptop sau TV, iar fiecare joacă de pe telefonul lui. Hai la Tablă!, Țomapan și Avioanele.">
   <meta name="theme-color" content="#ff5d3a">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Hai la Tablă">
+  <meta name="apple-mobile-web-app-title" content="Jocuri">
   <script>
-    // linkul din codul QR (?cod=ABCD) duce direct la telecomanda
+    // linkurile vechi de la Hai la Tablă (?cod=ABCD) duc direct la telefon
     if (new URLSearchParams(location.search).get('cod')) location.replace('telefon.html' + location.search);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="comun.css">
-  <style>
-    body {
-      min-height: 100dvh;
-      background:
-        radial-gradient(circle at 10% 15%, rgba(255, 255, 255, 0.6) 0 9%, transparent 10%),
-        radial-gradient(circle at 90% 85%, rgba(255, 255, 255, 0.45) 0 12%, transparent 13%),
-        linear-gradient(160deg, #ffe8cc 0%, #ffd6e0 45%, #d7e9ff 100%);
-    }
-    main { max-width: 980px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 16px 40px; display: grid; gap: 28px; }
-    .erou { text-align: center; display: grid; gap: 10px; justify-items: center; }
-    .erou .logo { font-size: clamp(2.6rem, 9vw, 4.6rem); }
-    .erou p { font-size: clamp(1.05rem, 3.6vw, 1.35rem); font-weight: 700; color: var(--slab); max-width: 640px; }
-    .alegeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .alegere {
-      background: #fff; border-radius: 28px; padding: 26px 22px; box-shadow: var(--umbra);
-      display: grid; gap: 10px; justify-items: center; text-align: center; color: var(--text); text-decoration: none;
-    }
-    .alegere .mare { font-size: 3.6rem; line-height: 1; }
-    .alegere h2 { font-size: 1.7rem; }
-    .alegere p { color: var(--slab); font-weight: 700; }
-    .alegere .buton { margin-top: 6px; }
-    .cod-rand { display: flex; gap: 8px; width: 100%; max-width: 320px; }
-    .cod-rand input {
-      flex: 1; min-width: 0; font: inherit; font-family: var(--font-titlu); font-weight: 800; font-size: 1.6rem;
-      text-transform: uppercase; letter-spacing: 0.25em; text-align: center; padding: 10px; border-radius: 16px;
-      border: 3px solid var(--linie); outline: none;
-    }
-    .cod-rand input:focus { border-color: var(--accent); }
-    .cum { background: rgba(255, 255, 255, 0.75); border-radius: 28px; padding: 24px; display: grid; gap: 14px; }
-    .cum h2 { font-size: 1.8rem; }
-    .pasi { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-    .pas { background: #fff; border-radius: 20px; padding: 16px; display: grid; gap: 6px; }
-    .pas b { font-size: 1.8rem; }
-    .pas span { color: var(--slab); font-weight: 700; }
-    .minijocuri { display: flex; flex-wrap: wrap; gap: 8px; }
-    .minijocuri span { background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 800; }
-    footer { text-align: center; color: var(--slab); font-size: 0.9rem; }
-    .alte-jocuri { display: grid; gap: 14px; }
-    .alte-jocuri > h2 { font-size: 1.8rem; text-align: center; }
-    .alt-joc .buton.principal { background: var(--a); box-shadow: 0 5px 0 var(--ai); }
-  </style>
+  <link rel="stylesheet" href="comun/pagina.css">
 </head>
-<body>
+<body class="pagina">
   <main>
+    <nav class="meniu" aria-label="Jocuri">
+      <a href="./" aria-current="page">🎮 Toate jocurile</a>
+      <a href="tabla/">⚄ Hai la Tablă!</a>
+      <a href="tomapan/">✍️ Țomapan</a>
+      <a href="avioane/">✈️ Avioanele</a>
+    </nav>
+
     <section class="erou">
-      <h1 class="logo"><span class="zar-logo">⚄</span>Hai la <b>Tablă!</b></h1>
-      <p>Joc de tablă pentru 2–6 jucători. Tabla se vede pe laptop sau TV, iar fiecare joacă de pe telefonul lui. Fără conturi, fără instalări, gratuit.</p>
+      <h1 class="logo"><span class="zar-logo">🎮</span>Alege un <b>joc!</b></h1>
+      <p>Jocuri de societate pentru toată familia: tabla se vede pe laptop sau TV, iar fiecare joacă de pe telefonul lui. Fără conturi, fără instalări, gratuit.</p>
     </section>
 
-    <section class="alegeri">
-      <a class="alegere" href="ecran.html">
-        <span class="mare">📺</span>
-        <h2>Ecranul mare</h2>
-        <p>Deschide pe laptop sau TV. Aici apare tabla și codul camerei.</p>
-        <span class="buton principal">Pornește jocul</span>
-      </a>
-      <form class="alegere" action="telefon.html" method="get">
-        <span class="mare">📱</span>
-        <h2>Sunt jucător</h2>
-        <p>Scrie codul de 4 litere de pe ecranul mare (sau scanează codul QR).</p>
-        <div class="cod-rand">
-          <input name="cod" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="COD" required aria-label="Codul camerei">
-          <button class="buton principal" type="submit">Intră</button>
+    <section class="jocuri" aria-label="Jocurile">
+      <article class="joc-card" style="--a:#ff5d3a;--ai:#e2401d">
+        <a class="jc-sus" href="tabla/">
+          <img src="icons/icon-192.png" alt="" width="76" height="76">
+          <div><h2>Hai la Tablă!</h2><p class="jc-info"><span>👥 2–6 jucători</span> · <span>⏱️ 10–25 min</span></p></div>
+        </a>
+        <p>Joc de tablă cu zarul: căsuțe cu surprize, provocări și un minijoc pentru toți după fiecare rundă. Primul la trofeu câștigă!</p>
+        <div class="jc-butoane">
+          <a class="buton principal" href="ecran.html">📺 Pornește pe laptop</a>
+          <a class="buton" href="tabla/">Cum se joacă</a>
         </div>
-      </form>
+      </article>
+
+      <article class="joc-card" style="--a:#2563eb;--ai:#1d4ed8">
+        <a class="jc-sus" href="tomapan/">
+          <img src="tomapan/icons/icon-192.png" alt="" width="76" height="76">
+          <div><h2>Țomapan</h2><p class="jc-info"><span>👥 2–8 jucători</span> · <span>⏱️ 10–25 min</span></p></div>
+        </a>
+        <p>Țări, orașe, munți, ape, plante, animale, nume! Litera apare pe ecranul mare, fiecare scrie pe telefon, apoi verificați împreună.</p>
+        <div class="jc-butoane">
+          <a class="buton principal" href="tomapan/ecran.html">📺 Pornește pe laptop</a>
+          <a class="buton" href="tomapan/">Cum se joacă</a>
+        </div>
+      </article>
+
+      <article class="joc-card" style="--a:#0891b2;--ai:#0e7490">
+        <a class="jc-sus" href="avioane/">
+          <img src="avioane/icons/icon-192.png" alt="" width="76" height="76">
+          <div><h2>Avioanele</h2><p class="jc-info"><span>👥 2–6 jucători</span> · <span>⏱️ 5–15 min</span> · <span>🤖 calculator</span></p></div>
+        </a>
+        <p>Îți ascunzi avioanele pe telefon și tragi în tablele celorlalți. Nimerești capul? Avionul cade! Poți juca și cu calculatorul: ușor, mediu sau greu.</p>
+        <div class="jc-butoane">
+          <a class="buton principal" href="avioane/ecran.html">📺 Pornește pe laptop</a>
+          <a class="buton" href="avioane/">Cum se joacă</a>
+        </div>
+      </article>
     </section>
 
-    <section class="alte-jocuri">
-      <h2>Mai multe jocuri cu telefoanele</h2>
-      <div class="alegeri">
-        <a class="alegere alt-joc" href="tomapan/" style="--a:#2563eb;--ai:#1d4ed8">
-          <span class="mare">✍️</span>
-          <h2>Țomapan</h2>
-          <p>Țări, orașe, munți, ape, plante, animale, nume! Litera apare pe ecranul mare, fiecare scrie pe telefon. 2–8 jucători.</p>
-          <span class="buton principal">Joacă Țomapan</span>
-        </a>
-        <a class="alegere alt-joc" href="avioane/" style="--a:#0891b2;--ai:#0e7490">
-          <span class="mare">✈️</span>
-          <h2>Avioanele</h2>
-          <p>Îți ascunzi avioanele pe telefon și tragi în tablele celorlalți. Nimerești capul? Avionul cade! 2–6 jucători, poate juca și calculatorul (ușor, mediu sau greu).</p>
-          <span class="buton principal">Joacă Avioanele</span>
-        </a>
+    <form class="alatura" action="telefon.html" method="get" autocomplete="off">
+      <h2>📱 Ai un cod de pe ecranul mare?</h2>
+      <p>Scrie codul de 4 litere și apasă pe jocul la care intri. Sau, mai simplu, scanează codul QR de pe ecran.</p>
+      <input name="cod" maxlength="4" autocapitalize="characters" spellcheck="false" placeholder="COD" required aria-label="Codul camerei">
+      <div class="alatura-butoane">
+        <button class="buton" type="submit" formaction="telefon.html">⚄ Hai la Tablă!</button>
+        <button class="buton" type="submit" formaction="tomapan/telefon.html">✍️ Țomapan</button>
+        <button class="buton" type="submit" formaction="avioane/telefon.html">✈️ Avioanele</button>
       </div>
-    </section>
+    </form>
 
     <section class="cum">
-      <h2>Cum se joacă</h2>
+      <h2>Cum funcționează</h2>
       <div class="pasi">
-        <div class="pas"><b>1 · 📺</b><span>Deschideți pagina pe laptop și apăsați „Ecranul mare”.</span></div>
-        <div class="pas"><b>2 · 📱</b><span>Fiecare scanează codul QR cu telefonul și își alege un personaj.</span></div>
-        <div class="pas"><b>3 · 🎲</b><span>Pe rând aruncați zarul. Căsuțele colorate au surprize, provocări și schimbări de loc.</span></div>
-        <div class="pas"><b>4 · 🏆</b><span>După fiecare rundă: un minijoc pentru toți. Primul la trofeu câștigă!</span></div>
-      </div>
-      <h2 style="font-size:1.3rem">Minijocurile</h2>
-      <div class="minijocuri">
-        <span>🔥 Degete de foc</span><span>🚦 Semaforul</span><span>⏱️ Stop la fix</span><span>👀 Câte sunt?</span>
-        <span>🎨 Capcana culorilor</span><span>🔍 Găsește intrusul</span><span>🧠 Ține minte</span><span>💞 Te cunosc?</span><span>🎈 Balonul</span>
+        <div class="pas"><b>1 · 📺</b><span>Alegeți un joc și apăsați „Pornește pe laptop”. Pe ecran apar un cod QR și un cod de 4 litere.</span></div>
+        <div class="pas"><b>2 · 📱</b><span>Fiecare scanează codul cu telefonul, își scrie numele și își alege un personaj.</span></div>
+        <div class="pas"><b>3 · 🎉</b><span>Jucați! Ce e de văzut apare pe ecranul mare, iar telefonul e telecomanda fiecăruia.</span></div>
       </div>
     </section>
 
