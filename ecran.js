@@ -324,11 +324,13 @@ function opresteAscultarea(v = null) {
 }
 
 // ================= Salvare (refresh pe laptop) =================
+// Jocul neterminat se ține minte doar cât e deschis tab-ul (sessionStorage):
+// la refresh poți continua, dar dacă închizi pagina, data viitoare începe un joc nou.
 function salveaza() {
   if (S.faza === 'pornire' || S.faza === 'final') return;
   if (S.faza === 'lobby' && !S.jucatori.length) return;
   try {
-    localStorage.setItem(CHEIE_SALVARE, JSON.stringify({
+    sessionStorage.setItem(CHEIE_SALVARE, JSON.stringify({
       timp: Date.now(),
       cod: S.cod,
       faza: S.faza,
@@ -345,7 +347,7 @@ function salveaza() {
 
 function citesteSalvarea() {
   try {
-    const s = JSON.parse(localStorage.getItem(CHEIE_SALVARE));
+    const s = JSON.parse(sessionStorage.getItem(CHEIE_SALVARE));
     if (!s || !s.cod || Date.now() - s.timp > 6 * 3600e3 || !Array.isArray(s.jucatori) || !s.jucatori.length) return null;
     if (s.faza === 'joc' && s.tabla?.length) return s;
     if (s.faza === 'lobby') return s;
@@ -354,7 +356,8 @@ function citesteSalvarea() {
 }
 
 function stergeSalvarea() {
-  try { localStorage.removeItem(CHEIE_SALVARE); } catch { /* nimic */ }
+  try { sessionStorage.removeItem(CHEIE_SALVARE); } catch { /* nimic */ }
+  try { localStorage.removeItem(CHEIE_SALVARE); } catch { /* nimic */ } // salvările din versiunea veche
 }
 
 // ================= Ecrane =================
@@ -1644,6 +1647,19 @@ async function continua(s) {
   bucla();
 }
 
+// ================= Ieșirea de pe laptop (🏠) =================
+// Jocul se oprește de tot: nu se mai poate continua, iar telefoanele află că s-a terminat.
+function iesire(e) {
+  e.preventDefault();
+  const unde = e.currentTarget.href;
+  if (S.faza === 'joc' && !confirm('Oprești jocul și te întorci la meniu?\nJocul nu va mai putea fi continuat.')) return;
+  stergeSalvarea();
+  const deAnuntat = S.jucatori.filter((j) => j.conn);
+  S.faza = 'pornire'; // de acum nu mai salvăm nimic
+  for (const j of deAnuntat) refuza(j.conn, 'Jocul s-a oprit pe ecranul mare. Ca să jucați iar, intrați cu codul nou de pe ecran.');
+  setTimeout(() => { location.href = unde; }, deAnuntat.length ? 500 : 0);
+}
+
 function initializare() {
   construiesteZar();
 
@@ -1661,6 +1677,7 @@ function initializare() {
   });
   $('#zar-buton').addEventListener('click', () => opresteAscultarea('laptop'));
   $('#buton-din-nou').addEventListener('click', inapoiInLobby);
+  $('#buton-acasa')?.addEventListener('click', iesire);
   $('#buton-camera-noua').addEventListener('click', () => {
     stergeSalvarea();
     location.href = 'ecran.html';
@@ -1685,6 +1702,7 @@ function initializare() {
   const salvat = citesteSalvarea();
   if (!salvat) {
     cameraNoua();
+    window.paginaPornita?.();
     return;
   }
   const nume = salvat.jucatori.map((j) => `${j.avatar} ${esc(j.nume)}`).join(', ');
@@ -1696,6 +1714,7 @@ function initializare() {
     </div>`;
   $('#b-continua').addEventListener('click', () => { SUNET.deblocheaza(); continua(salvat); });
   $('#b-nou').addEventListener('click', cameraNoua);
+  window.paginaPornita?.();
 }
 
 initializare();

@@ -71,6 +71,8 @@ Calculatorul vede doar ce e pe ecran (unde s-a tras și ce a ieșit), nu avioane
 ## Bine de știut
 - Laptopul și telefoanele au nevoie de internet (pot fi pe Wi-Fi diferite sau pe date mobile).
 - Dacă un telefon se blochează sau pierde semnalul, se reconectează singur. Dacă dai refresh pe laptop, apare „Continuă jocul”.
+- Dacă închizi pagina de pe laptop sau apeși 🏠 (jos în stânga), jocul se oprește de tot. Data viitoare începi un joc nou, cu setările de la început. La 🏠, telefoanele primesc mesajul că jocul s-a oprit.
+- Dacă după o actualizare a site-ului pagina nu pornește corect, se reîncarcă singură o dată. Dacă nici așa nu merge, apare un buton „Încarcă din nou”.
 - Dacă cineva nu răspunde, laptopul poate arunca zarul în locul lui (buton sau tasta Spațiu).
 - Pe Android și iPhone, din meniul browserului → „Adaugă pe ecranul principal”, ca să apară ca aplicație.
 

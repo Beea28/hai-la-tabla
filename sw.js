@@ -1,7 +1,7 @@
 // Service worker: paginile se incarca repede si pot fi „instalate” pe ecranul principal.
 // Jocul in sine are nevoie de internet (legatura dintre telefoane si laptop).
 
-const CACHE = 'hai-la-tabla-v5';
+const CACHE = 'hai-la-tabla-v6';
 const FISIERE = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const FISIERE = [
   'continut.js',
   'retea.js',
   'sunet.js',
+  'pornire-sigura.js',
   'ecran.js',
   'telefon.js',
   'lib/mqtt.min.js',
@@ -73,9 +74,16 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
-  // intai internetul (ca actualizarile sa apara imediat), apoi copia salvata
+  // intai internetul (ca actualizarile sa apara imediat), apoi copia salvata.
+  // „no-cache”: browserul intreaba mereu site-ul daca fisierul s-a schimbat, ca sa nu amestece
+  // fisiere vechi din memorie cu fisiere noi (asa ramanea pagina blocata dupa o actualizare)
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request.url, {
+      cache: 'no-cache',
+      credentials: 'same-origin',
+      // la deschiderea unei pagini, redirectionarile (ex. /tomapan -> /tomapan/) le face browserul
+      redirect: e.request.mode === 'navigate' ? 'manual' : 'follow',
+    })
       .then((r) => {
         if (r.ok) {
           const copie = r.clone();
