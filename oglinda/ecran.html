@@ -51,9 +51,17 @@
     <div class="lobby-dr">
       <h2>Jucători <span id="nr-jucatori" class="nr-jucatori">0/2</span></h2>
       <div id="lobby-jucatori" class="lobby-jucatori compact" style="--col:2"></div>
+      <div class="adauga-bot">
+        <p class="eticheta">🤖 Ești singur? Joacă împotriva calculatorului:</p>
+        <div id="butoane-bot" class="segment">
+          <button type="button" data-nivel="usor">🙂 Ușor<small>mai alege la nimereală</small></button>
+          <button type="button" data-nivel="mediu">😐 Mediu<small>se mai grăbește</small></button>
+          <button type="button" data-nivel="greu">😈 Greu<small>socotește tot</small></button>
+        </div>
+      </div>
       <div class="pachet-lobby" id="pachet-lobby"></div>
       <button id="buton-start" class="buton principal buton-start" type="button" disabled>▶ Începe jocul</button>
-      <p id="nota-start" class="nota-start">E nevoie de 2 jucători.</p>
+      <p id="nota-start" class="nota-start">E nevoie de 2 jucători (sau de tine și calculator).</p>
     </div>
   </section>
 
@@ -105,6 +113,7 @@
   <script src="../retea.js" data-canal="oglinda/v1/"></script>
   <script src="../comun/gazda.js"></script>
   <script src="carti.js"></script>
+  <script src="calculator.js"></script>
   <script src="ecran.js"></script>
 </body>
 </html>

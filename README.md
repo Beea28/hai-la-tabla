@@ -80,6 +80,8 @@ La rândul tău (45 de secunde) faci o singură acțiune:
 
 Câștigă primul care deschide toate cele 5 cărți ale celuilalt. Dacă termină primul cel care a început, celălalt mai are o tură; dacă termină și el, e egalitate. Pe telefon ai mâna, acțiunile, **carnetul** (grila de 20 de cărți, pe care o completezi singur: ✗ / ? / ✓) și istoricul.
 
+**Singur, cu calculatorul:** în camera de așteptare alegi „🤖 Ușor / Mediu / Greu”. Calculatorul joacă cinstit: vede doar cărțile lui, cărțile tale deschise și istoricul. Din ele calculează toate mâinile pe care le poți avea (din cele 3.003 posibile) care se potrivesc cu răspunsurile tale. Apoi pune întrebarea care îi aduce cea mai multă informație, sau ghicește când e destul de sigur. După un Schimb, răspunsurile vechi contează mai puțin, nu sunt aruncate. Ușor mai alege la nimereală și ghicește pe riscul lui, Mediu se mai grăbește, Greu socotește tot (în simulări, Greu bate Mediu cam de 4 ori din 5). Regulile lui sunt în `oglinda/calculator.js`.
+
 Față de plan, laptopul este arbitrul (ca la Avioanele): el ține ambele mâini și decide fiecare mutare, iar telefoanele trimit doar acțiuni. Nu e nevoie de server sau de Firebase.
 
 ## Bine de știut
