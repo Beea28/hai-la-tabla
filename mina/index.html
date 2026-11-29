@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mina de aur – joc cu tuneluri pentru 2</title>
+  <meta name="description" content="Mina de aur, joc cu tuneluri pentru 2 jucători: tabla se vede pe laptop sau TV, fiecare își ține cărțile secrete pe telefon.">
+  <meta name="theme-color" content="#b45309">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mina de aur">
+  <script>
+    // linkul din codul QR (?cod=ABCD) duce direct la telefon
+    if (new URLSearchParams(location.search).get('cod')) location.replace('telefon.html' + location.search);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comun.css">
+  <link rel="stylesheet" href="../comun/pagina.css">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body class="pagina">
+  <main>
+    <nav class="meniu" aria-label="Jocuri">
+      <a href="../">🎮 Toate jocurile</a>
+      <a href="../tabla/">⚄ Hai la Tablă!</a>
+      <a href="../tomapan/">✍️ Țomapan</a>
+      <a href="../avioane/">✈️ Avioanele</a>
+      <a href="../oglinda/">🪞 Oglinda</a>
+      <a href="./" aria-current="page">⛏️ Mina de aur</a>
+    </nav>
+
+    <section class="erou">
+      <h1 class="logo"><span class="zar-logo">⛏️</span>Mina de <b>aur</b></h1>
+      <p>Joc cu tuneluri pentru 2 jucători. Fiecare sapă de la intrarea lui spre cele 3 comori din mijloc. Doar una are aur, iar cine ajunge primul la ea câștigă. Tabla se vede pe laptop sau TV, cărțile sunt secrete, pe telefon. O partidă durează 5–10 minute. Ești singur? Joci cu calculatorul: ușor, mediu sau greu.</p>
+    </section>
+
+    <section class="alegeri">
+      <a class="alegere" href="ecran.html">
+        <span class="mare">📺</span>
+        <h2>Ecranul mare</h2>
+        <p>Deschide pe laptop sau TV. Aici se vede tabla cu tunelurile.</p>
+        <span class="buton principal">Pornește jocul</span>
+      </a>
+      <form class="alegere" action="telefon.html" method="get">
+        <span class="mare">📱</span>
+        <h2>Sunt jucător</h2>
+        <p>Scrie codul de 4 litere de pe ecranul mare (sau scanează codul QR).</p>
+        <div class="cod-rand">
+          <input name="cod" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="COD" required aria-label="Codul camerei">
+          <button class="buton principal" type="submit">Intră</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="cum">
+      <h2>Cum se joacă</h2>
+      <div class="pasi">
+        <div class="pas"><b>1 · 🪜</b><span>Fiecare are intrarea lui în mină: unul în stânga, celălalt în dreapta. La mijloc sunt 3 comori cu fața în jos: într-una e aurul, în celelalte două doar piatră.</span></div>
+        <div class="pas"><b>2 · 🃏</b><span>Fiecare are 5 cărți secrete pe telefon. La rândul tău joci o carte (sau arunci una), apoi tragi alta din pachet.</span></div>
+        <div class="pas"><b>3 · ⛏️</b><span>Cartea-tunel se pune la capătul tunelului tău și trebuie să se potrivească cu vecinii. O poți roti. Pe telefon, locurile bune se fac verzi.</span></div>
+        <div class="pas"><b>4 · 💰</b><span>Când un tunel ajunge la o comoară, ea se întoarce. Cine ajunge primul la aur câștigă.</span></div>
+      </div>
+      <p class="slab"><b>Cărțile-acțiune:</b> 💥 <b>Târnăcop rupt</b> (celălalt stă o tură), 🗺️ <b>Harta</b> (vezi în secret ce e sub o comoară), 💣 <b>Surpare</b> (arunci în aer o carte-tunel). Iar 🚧 <b>fundăturile</b> le poți pune în fața tunelului celuilalt, ca să-l blochezi.</p>
+      <p class="slab"><b>Dacă se termină cărțile</b> și nimeni n-a ajuns la aur, câștigă cine a ajuns cu tunelul mai aproape de el.</p>
+    </section>
+
+    <footer>Laptopul și telefoanele au nevoie de internet (Wi-Fi sau date mobile). Nu se salvează nimic despre voi.</footer>
+  </main>
+  <script>
+    document.querySelector('input[name="cod"]').addEventListener('input', (e) => {
+      e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+    });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});
+  </script>
+</body>
+</html>
