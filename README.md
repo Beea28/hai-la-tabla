@@ -97,7 +97,7 @@ Joc cu tuneluri, în stilul jocurilor cu pitici-mineri, dar mai simplu și făcu
 
 Ce e mai simplu decât în jocul clasic cu mineri: nu există roluri ascunse (fiecare sapă pentru el), e o singură unealtă, iar târnăcopul rupt doar te ține pe loc o tură, fără cărți de reparat.
 
-**Calculatorul:** în camera de așteptare alegi „🤖 Ușor / Mediu / Greu”. Calculatorul joacă cinstit: vede tabla, cărțile lui și ce a aflat cu harta. Pentru fiecare mutare socotește câte cărți îi mai trebuie lui și câte celuilalt ca să ajungă la aur, și alege mutarea care îl apropie pe el sau îl încurcă pe celălalt (fundătură, surpare, târnăcop rupt când celălalt e aproape). În simulări, Greu bate Mediu cam de 3 ori din 4 și Ușor de peste 9 ori din 10. O partidă are în medie 11–12 ture de fiecare. Regulile lui sunt în `mina/calculator.js`, iar regulile tablei în `mina/carti.js`.
+**Singur, cu calculatorul (1 om + 1 calculator):** în camera de așteptare alegi „🤖 Ușor / Mediu / Greu”, pe laptop sau direct de pe telefon (cine a intrat primul vede butoanele sub „Începe jocul” și îl poate și scoate). La „Încă un joc” / „Revanșa”, calculatorul rămâne în cameră. Calculatorul joacă cinstit: vede tabla, cărțile lui și ce a aflat cu harta. Pentru fiecare mutare socotește câte cărți îi mai trebuie lui și câte celuilalt ca să ajungă la aur, și alege mutarea care îl apropie pe el sau îl încurcă pe celălalt (fundătură, surpare, târnăcop rupt când celălalt e aproape). În simulări, Greu bate Mediu cam de 3 ori din 4 și Ușor de peste 9 ori din 10. O partidă are în medie 11–12 ture de fiecare. Regulile lui sunt în `mina/calculator.js`, iar regulile tablei în `mina/carti.js`.
 
 ## Bine de știut
 - Laptopul și telefoanele au nevoie de internet (pot fi pe Wi-Fi diferite sau pe date mobile).

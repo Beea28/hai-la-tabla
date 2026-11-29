@@ -201,4 +201,30 @@ Object.assign(VEDERI, {
   },
 });
 
+// camera de așteptare: cine e singur își alege de aici calculatorul ca adversar
+const lobbyComun = VEDERI.lobby;
+VEDERI.lobby = (v, el) => {
+  const curata = lobbyComun(v, el);
+  const centru = el.querySelector('.centru');
+  if (!v.vip || !centru) return curata;
+  let html = '';
+  if (v.bot) {
+    html = `<div class="mn-bot-ales"><span>🤖 Joci cu calculatorul · <b>${esc(v.bot.nivel)}</b></span>
+      <button type="button" class="buton mic" data-scoate-bot>✕ Scoate-l</button></div>`;
+  } else if (v.loc) {
+    html = `<div class="mn-bot-alege"><p class="eticheta-tel">${v.nr === 1 ? 'Ești singur? ' : ''}Joacă cu calculatorul:</p>
+      <div class="mn-niveluri">${Object.entries(NIVELURI_MN).map(([id, n]) => `<button type="button" class="buton" data-nivel="${id}">${{ usor: '🙂', mediu: '😐', greu: '😈' }[id]} ${n.nume}<small>${esc(n.text)}</small></button>`).join('')}</div>
+      <p class="mic">Sau așteaptă un prieten să intre cu codul camerei.</p></div>`;
+  }
+  centru.insertAdjacentHTML('beforeend', html);
+  centru.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-nivel], [data-scoate-bot]');
+    if (!b) return;
+    trimite(b.dataset.nivel ? { t: 'calculator', nivel: b.dataset.nivel } : { t: 'calculator', scoate: true });
+    b.disabled = true;
+    vibreaza(20);
+  });
+  return curata;
+};
+
 pornesteTelecomanda();

@@ -141,3 +141,10 @@ body.telefon {
 .mn-popup { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(31, 35, 64, 0.55); padding: 20px; }
 .mn-popup-carte { background: #fff; border-radius: 28px; padding: 26px 22px; display: grid; gap: 12px; justify-items: center; text-align: center; border: 6px solid #a8a29e; max-width: 380px; animation: apare 0.4s cubic-bezier(.34, 1.56, .64, 1); }
 .mn-popup-carte.aur { border-color: #facc15; background: #fffbeb; }
+
+/* camera de așteptare pe telefon: alegi calculatorul */
+.mn-bot-alege { display: grid; gap: 8px; width: 100%; background: rgba(255, 255, 255, 0.7); border-radius: 18px; padding: 12px; }
+.mn-niveluri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mn-niveluri .buton { display: grid; gap: 2px; padding: 0.6em 0.3em; font-size: 1rem; }
+.mn-niveluri small { font-family: var(--font); font-weight: 700; font-size: 0.68rem; color: var(--slab); line-height: 1.1; }
+.mn-bot-ales { display: grid; gap: 8px; justify-items: center; width: 100%; background: #fff; border-radius: 18px; padding: 12px; font-weight: 800; }
