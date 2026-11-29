@@ -25,6 +25,8 @@ const JOC = {
   // infoVedere(j, v)     – completeaza ce vede jucatorul sus pe telefon (v.info)
   // descriereSalvare(s)  – text scurt pentru „Continuă jocul”
   // etichetaBot(j)       – ce scrie sub numele unui calculator în camera de așteptare
+  // calculator           – { niveluri: { id: { nume, text } }, maxBoti, adauga(nivel) }: cine a intrat primul
+  //                        poate adăuga (sau scoate) calculatoare și de pe telefon, din camera de așteptare
   // infoLobby(j, v)      – completează ce vede jucătorul pe telefon în camera de așteptare
   // mesaj(j, m)          – mesaje proprii ale jocului de la telefon; întoarce true dacă le-a tratat
 };
@@ -155,6 +157,7 @@ function laMesaj(conn, m) {
     if (S.faza === 'final' && j.id === S.vipId) inapoiInLobby();
     return;
   }
+  if (m.t === 'calculator') return mesajCalculator(j, m);
   if (JOC.mesaj?.(j, m)) return;
   if (ascultator) ascultator(j, m);
 }
@@ -292,9 +295,32 @@ function trimiteLobby() {
   aratTuturor((j) => {
     if (j.bot) return null;
     const v = { tip: 'lobby', vip: j.id === S.vipId, pot, nr: S.jucatori.length, min: JOC.minJucatori };
+    if (v.vip && JOC.calculator) v.calc = infoCalculator();
     JOC.infoLobby?.(j, v);
     return v;
   });
+}
+
+// ce vede pe telefon cel care poate alege calculatoarele
+function infoCalculator() {
+  const boti = S.jucatori.filter((j) => j.bot);
+  const max = JOC.calculator.maxBoti ?? 1;
+  return {
+    niveluri: Object.entries(JOC.calculator.niveluri).map(([id, n]) => ({ id, nume: n.nume, text: n.text })),
+    boti: boti.map((j) => ({ id: j.id, nume: j.nume, avatar: j.avatar, nivel: JOC.calculator.niveluri[j.nivel]?.nume || '' })),
+    maxBoti: max,
+    poateAdauga: boti.length < max && S.jucatori.length < JOC.maxJucatori,
+  };
+}
+
+// telefonul celui care a intrat primul adaugă sau scoate un calculator
+function mesajCalculator(j, m) {
+  if (!JOC.calculator || S.faza !== 'lobby' || j.id !== S.vipId) return;
+  if (m.scoate) {
+    if (jucator(m.scoate)?.bot) scoateJucator(m.scoate);
+  } else if (JOC.calculator.niveluri[m.nivel] && infoCalculator().poateAdauga) {
+    JOC.calculator.adauga(m.nivel);
+  }
 }
 
 function scoateJucator(id) {

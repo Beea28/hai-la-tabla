@@ -1,7 +1,7 @@
 // Service worker: paginile se incarca repede si pot fi „instalate” pe ecranul principal.
 // Jocul in sine are nevoie de internet (legatura dintre telefoane si laptop).
 
-const CACHE = 'hai-la-tabla-v10';
+const CACHE = 'hai-la-tabla-v11';
 const FISIERE = [
   './',
   'index.html',

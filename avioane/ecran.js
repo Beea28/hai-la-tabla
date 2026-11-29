@@ -133,14 +133,21 @@ function legaSetari() {
   $('#butoane-bot').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-nivel]');
     if (!b || !NIVELURI[b.dataset.nivel]) return;
-    const boti = S.jucatori.filter((j) => j.bot);
-    const avatar = AVATARE_BOT.find((a) => !boti.some((j) => j.avatar === a)) || '🤖';
-    const nume = (k) => (k === 1 ? 'Calculatorul' : `Calculator ${k}`);
-    let k = 1;
-    while (boti.some((j) => j.nume === nume(k))) k++;
-    adaugaBot(nume(k), avatar, b.dataset.nivel);
+    adaugaCalculator(b.dataset.nivel);
   });
 }
+
+// un calculator nou, cu nume și personaj încă nefolosite
+function adaugaCalculator(nivel) {
+  const boti = S.jucatori.filter((j) => j.bot);
+  const avatar = AVATARE_BOT.find((a) => !boti.some((j) => j.avatar === a)) || '🤖';
+  const nume = (k) => (k === 1 ? 'Calculatorul' : `Calculator ${k}`);
+  let k = 1;
+  while (boti.some((j) => j.nume === nume(k))) k++;
+  adaugaBot(nume(k), avatar, nivel);
+}
+// calculatoarele se pot alege și de pe telefon (oricâte, cât mai e loc; vezi comun/gazda.js)
+JOC.calculator = { niveluri: NIVELURI, maxBoti: 99, adauga: adaugaCalculator };
 
 // ================= Tablele de pe ecran =================
 function randeazaTabele() {

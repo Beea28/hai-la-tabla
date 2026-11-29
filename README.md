@@ -61,7 +61,7 @@ Jocul cu avioane de pe foaia cu pătrățele. Avionul are 10 pătrățele: capul
 
 Moduri: **Clasic** (tablă 10×10, câte 3 avioane) sau **Rapid** (8×8, câte 2 avioane).
 
-**Calculatorul:** în camera de așteptare apeși „Adaugă un calculator” pe nivelul dorit. Poți pune mai mulți, chiar de niveluri diferite, ca să poți juca și singur:
+**Calculatorul:** în camera de așteptare apeși „Adaugă un calculator” pe nivelul dorit, pe laptop sau direct de pe telefon (cine a intrat primul vede butoanele sub „Începe jocul” și poate scoate un calculator cu ✕). Poți pune mai mulți, chiar de niveluri diferite, ca să poți juca și singur:
 - 🙂 **Ușor** – trage mai mult la nimereală și doar uneori încearcă pe lângă o lovitură (îi trebuie în medie ~46 de trageri ca să doboare 3 avioane pe 10×10);
 - 😐 **Mediu** – caută pe lângă lovituri ca un om atent și uneori „socotește” (~28 de trageri);
 - 😈 **Greu** – socotește la fiecare tragere unde e cel mai probabil un cap (~13 trageri).
@@ -80,7 +80,7 @@ La rândul tău (45 de secunde) faci o singură acțiune:
 
 Câștigă primul care deschide toate cele 5 cărți ale celuilalt. Dacă termină primul cel care a început, celălalt mai are o tură; dacă termină și el, e egalitate. Pe telefon ai mâna, acțiunile, **carnetul** (grila de 20 de cărți, pe care o completezi singur: ✗ / ? / ✓) și istoricul.
 
-**Singur, cu calculatorul:** în camera de așteptare alegi „🤖 Ușor / Mediu / Greu”. Calculatorul joacă cinstit: vede doar cărțile lui, cărțile tale deschise și istoricul. Din ele calculează toate mâinile pe care le poți avea (din cele 3.003 posibile) care se potrivesc cu răspunsurile tale. Apoi pune întrebarea care îi aduce cea mai multă informație, sau ghicește când e destul de sigur. După un Schimb, răspunsurile vechi contează mai puțin, nu sunt aruncate. Ușor mai alege la nimereală și ghicește pe riscul lui, Mediu se mai grăbește, Greu socotește tot (în simulări, Greu bate Mediu cam de 4 ori din 5). Regulile lui sunt în `oglinda/calculator.js`.
+**Singur, cu calculatorul:** în camera de așteptare alegi „🤖 Ușor / Mediu / Greu”, pe laptop sau direct de pe telefon. Calculatorul joacă cinstit: vede doar cărțile lui, cărțile tale deschise și istoricul. Din ele calculează toate mâinile pe care le poți avea (din cele 3.003 posibile) care se potrivesc cu răspunsurile tale. Apoi pune întrebarea care îi aduce cea mai multă informație, sau ghicește când e destul de sigur. După un Schimb, răspunsurile vechi contează mai puțin, nu sunt aruncate. Ușor mai alege la nimereală și ghicește pe riscul lui, Mediu se mai grăbește, Greu socotește tot (în simulări, Greu bate Mediu cam de 4 ori din 5). Regulile lui sunt în `oglinda/calculator.js`.
 
 Față de plan, laptopul este arbitrul (ca la Avioanele): el ține ambele mâini și decide fiecare mutare, iar telefoanele trimit doar acțiuni. Nu e nevoie de server sau de Firebase.
 
@@ -119,7 +119,7 @@ Textele (provocări, dileme, avatare) sunt în `continut.js` și se pot completa
 ### Cum sunt organizate fișierele
 - `index.html`: meniul cu toate jocurile. `tabla/index.html`: pagina de început a lui Hai la Tablă!.
 - Rădăcina: Hai la Tablă! (`ecran.*`, `telefon.*`, `continut.js`), plus ce folosesc toate jocurile: `retea.js`, `sunet.js`, `comun.css`, `lib/`. Fișierele lui Hai la Tablă au rămas în rădăcină, ca să meargă în continuare codurile QR și linkurile vechi.
-- `comun/`: partea comună pentru Țomapan și Avioanele: camera, jucătorii, reconectarea, anunțurile, salvarea și podiumul (`gazda.js` pe ecranul mare, `telecomanda.js` pe telefon, `baza.js` pentru amândouă).
+- `comun/`: partea comună pentru Țomapan, Avioanele, Oglinda și Mina de aur: camera, jucătorii, reconectarea, anunțurile, salvarea și podiumul (`gazda.js` pe ecranul mare, `telecomanda.js` pe telefon, `baza.js` pentru amândouă). Tot aici e alegerea calculatorului de pe telefon: un joc cu calculator completează `JOC.calculator` (nivelurile, câți calculatori pot fi, cum se adaugă unul).
 - `tomapan/`, `avioane/`, `oglinda/` și `mina/`: fiecare joc are `index.html` (pagina de start), `ecran.html/.js`, `telefon.html/.js`, `stil.css`, iconițele lui și regulile (`tomapan/reguli.js`, `avioane/avion.js`).
 - Fiecare joc folosește alt „canal” pe serverele MQTT (`data-canal` la `retea.js`), ca să nu se amestece camerele între jocuri.
 

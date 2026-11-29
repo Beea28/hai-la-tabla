@@ -369,6 +369,8 @@ $('#butoane-bot').addEventListener('click', (e) => {
   if (!b || !NIVELURI_OG[b.dataset.nivel]) return;
   if (S.jucatori.length < JOC.maxJucatori && !S.jucatori.some((j) => j.bot)) adaugaBot('Calculatorul', '🤖', b.dataset.nivel);
 });
+// calculatorul se poate alege și de pe telefon (vezi comun/gazda.js)
+JOC.calculator = { niveluri: NIVELURI_OG, maxBoti: 1, adauga: (nivel) => adaugaBot('Calculatorul', '🤖', nivel) };
 JOC.randeazaSetari = () => {
   const blocat = S.jucatori.some((j) => j.bot) || S.jucatori.length >= JOC.maxJucatori;
   for (const b of $$('#butoane-bot button')) b.disabled = blocat;

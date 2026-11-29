@@ -392,24 +392,8 @@ $('#butoane-bot').addEventListener('click', (e) => {
   if (!b || !NIVELURI_MN[b.dataset.nivel]) return;
   if (S.jucatori.length < JOC.maxJucatori && !S.jucatori.some((j) => j.bot)) adaugaBot('Calculatorul', '🤖', b.dataset.nivel);
 });
-// cine e singur poate adăuga (sau scoate) calculatorul și de pe telefon
-const botul = () => S.jucatori.find((j) => j.bot);
-JOC.infoLobby = (j, v) => {
-  const b = botul();
-  v.bot = b ? { nume: b.nume, nivel: (NIVELURI_MN[b.nivel] || NIVELURI_MN.greu).nume } : null;
-  v.loc = !b && S.jucatori.length < JOC.maxJucatori;
-};
-JOC.mesaj = (j, m) => {
-  if (m.t !== 'calculator') return false;
-  if (S.faza !== 'lobby' || j.id !== S.vipId) return true;
-  const b = botul();
-  if (m.scoate) {
-    if (b) scoateJucator(b.id);
-  } else if (!b && NIVELURI_MN[m.nivel] && S.jucatori.length < JOC.maxJucatori) {
-    adaugaBot('Calculatorul', '🤖', m.nivel);
-  }
-  return true;
-};
+// calculatorul se poate alege și de pe telefon (vezi comun/gazda.js)
+JOC.calculator = { niveluri: NIVELURI_MN, maxBoti: 1, adauga: (nivel) => adaugaBot('Calculatorul', '🤖', nivel) };
 JOC.randeazaSetari = () => {
   const blocat = S.jucatori.some((j) => j.bot) || S.jucatori.length >= JOC.maxJucatori;
   for (const b of $$('#butoane-bot button')) b.disabled = blocat;

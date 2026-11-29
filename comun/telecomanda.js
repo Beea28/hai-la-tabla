@@ -210,6 +210,7 @@ Object.assign(VEDERI, {
         : '<p class="mic">Așteptăm să pornească jocul…</p>'}
     </div>${reactiiHtml()}`;
     $('#b-start')?.addEventListener('click', () => { trimite({ t: 'start' }); vibreaza(20); });
+    if (v.calc) alegeCalculator(v, el.querySelector('.centru'));
     legaReactii(el);
     if (AUTO && v.vip && v.pot && v.nr >= (+P.get('n') || 2)) {
       const t = setTimeout(() => $('#b-start')?.click(), 1500);
@@ -267,6 +268,29 @@ Object.assign(VEDERI, {
     vibreaza(v.loc === 1 ? [100, 60, 100, 60, 200] : 60);
   },
 });
+
+// camera de așteptare: cine a intrat primul alege de aici calculatoarele (adversari care joacă singuri)
+const FATA_NIVEL = { usor: '🙂', mediu: '😐', greu: '😈' };
+function alegeCalculator(v, centru) {
+  const c = v.calc;
+  const unul = c.maxBoti === 1;
+  let html = c.boti.map((b) => `<div class="calc-bot"><span>${esc(b.avatar)} ${unul ? 'Joci cu calculatorul' : esc(b.nume)} · <b>${esc(b.nivel)}</b></span>
+    <button type="button" class="buton mic" data-scoate-bot="${esc(b.id)}">✕ Scoate-l</button></div>`).join('');
+  if (c.poateAdauga) {
+    const titlu = unul ? `${v.nr === 1 ? 'Ești singur? ' : ''}Joacă cu calculatorul:` : c.boti.length ? 'Mai adaugi un calculator?' : `${v.nr === 1 ? 'Ești singur? ' : ''}Adaugă calculatoare (câte vrei):`;
+    html += `<div class="calc-alege"><p class="calc-titlu">${titlu}</p>
+      <div class="calc-niveluri">${c.niveluri.map((n) => `<button type="button" class="buton" data-nivel="${esc(n.id)}">${FATA_NIVEL[n.id] || '🤖'} ${esc(n.nume)}<small>${esc(n.text)}</small></button>`).join('')}</div>
+      ${c.boti.length ? '' : '<p class="mic">Sau așteaptă un prieten să intre cu codul camerei.</p>'}</div>`;
+  }
+  centru.insertAdjacentHTML('beforeend', html);
+  centru.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-nivel], [data-scoate-bot]');
+    if (!b || b.disabled) return;
+    trimite(b.dataset.nivel ? { t: 'calculator', nivel: b.dataset.nivel } : { t: 'calculator', scoate: b.dataset.scoateBot });
+    b.disabled = true;
+    vibreaza(20);
+  });
+}
 
 // ================= Ecran treaz + revenire in aplicatie =================
 let wakeLock = null;

@@ -49,3 +49,11 @@ a.unealta { display: grid; place-items: center; text-decoration: none; }
 
 /* butonul „sări peste” de pe laptop, vizibil pe fundal deschis */
 .buton-sari { background: #fff; color: var(--text); border: 2px solid var(--linie); box-shadow: var(--umbra-mica); }
+
+/* ---------- Telefonul: alegi calculatorul în camera de așteptare ---------- */
+.calc-alege { display: grid; gap: 8px; width: 100%; background: rgba(255, 255, 255, 0.7); border-radius: 18px; padding: 12px; }
+.calc-titlu { font-weight: 900; }
+.calc-niveluri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.calc-niveluri .buton { display: grid; gap: 2px; padding: 0.6em 0.3em; font-size: 1rem; }
+.calc-niveluri small { font-family: var(--font); font-weight: 700; font-size: 0.68rem; color: var(--slab); line-height: 1.1; }
+.calc-bot { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: center; width: 100%; background: #fff; border-radius: 18px; padding: 8px 12px; font-weight: 800; }
