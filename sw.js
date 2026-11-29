@@ -1,7 +1,7 @@
 // Service worker: paginile se incarca repede si pot fi „instalate” pe ecranul principal.
 // Jocul in sine are nevoie de internet (legatura dintre telefoane si laptop).
 
-const CACHE = 'hai-la-tabla-v8';
+const CACHE = 'hai-la-tabla-v10';
 const FISIERE = [
   './',
   'index.html',
@@ -68,6 +68,19 @@ const FISIERE = [
   'oglinda/manifest.webmanifest',
   'oglinda/icons/icon-192.png',
   'oglinda/icons/apple-touch-icon.png',
+  // Mina de aur
+  'mina/',
+  'mina/index.html',
+  'mina/ecran.html',
+  'mina/telefon.html',
+  'mina/stil.css',
+  'mina/carti.js',
+  'mina/calculator.js',
+  'mina/ecran.js',
+  'mina/telefon.js',
+  'mina/manifest.webmanifest',
+  'mina/icons/icon-192.png',
+  'mina/icons/apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {

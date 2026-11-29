@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mina de aur – ecranul mare</title>
+  <meta name="description" content="Mina de aur, joc cu tuneluri pentru 2 jucători. Deschide pe laptop sau TV; jucătorii intră de pe telefon.">
+  <meta name="theme-color" content="#b45309">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comun.css">
+  <link rel="stylesheet" href="../ecran.css">
+  <link rel="stylesheet" href="../comun/jocuri.css">
+  <link rel="stylesheet" href="stil.css">
+  <script src="../pornire-sigura.js"></script>
+</head>
+<body class="ecran">
+
+  <section id="pornire" class="pornire">
+    <div class="pornire-card">
+      <h1 class="logo"><span class="zar-logo">⛏️</span>Mina de <b>aur</b></h1>
+      <div id="pornire-continut"><p class="slab">Se pregătește camera…</p></div>
+    </div>
+  </section>
+
+  <section id="lobby" class="lobby" hidden>
+    <div class="lobby-st">
+      <h1 class="logo logo-mare"><span class="zar-logo">⛏️</span>Mina de <b>aur</b></h1>
+      <div class="intrare-card">
+        <div class="qr qr-cod" aria-label="Cod QR pentru intrare"></div>
+        <div class="intrare-text">
+          <p class="pas-mare">📱 Scanați codul cu telefonul</p>
+          <p class="slab">sau intrați pe <b id="adresa"></b><br>și scrieți codul camerei:</p>
+          <div class="cod-mare cod-text">····</div>
+          <p id="stare-retea" class="stare-retea">Se conectează…</p>
+        </div>
+      </div>
+      <div class="cum">
+        <h3>Cum se joacă</h3>
+        <ul>
+          <li><span>⛏️</span> Fiecare sapă un tunel de la intrarea lui (unul din stânga, celălalt din dreapta) spre cele 3 comori din mijloc. Doar una are aur.</li>
+          <li><span>🃏</span> Ai 5 cărți secrete pe telefon. La rândul tău pui o carte-tunel care se potrivește, joci o acțiune sau arunci o carte.</li>
+          <li><span>💥</span> Rupe-i târnăcopul celuilalt (stă o tură), surpă-i tunelul sau pune-i o fundătură în față. Cu harta vezi în secret unde e aurul.</li>
+          <li><span>🏆</span> Câștigă cine ajunge primul cu tunelul la aur.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="lobby-dr">
+      <h2>Jucători <span id="nr-jucatori" class="nr-jucatori">0/2</span></h2>
+      <div id="lobby-jucatori" class="lobby-jucatori compact" style="--col:2"></div>
+      <div class="adauga-bot">
+        <p class="eticheta">🤖 Ești singur? Joacă împotriva calculatorului:</p>
+        <div id="butoane-bot" class="segment">
+          <button type="button" data-nivel="usor">🙂 Ușor<small>sapă mai la nimereală</small></button>
+          <button type="button" data-nivel="mediu">😐 Mediu<small>se mai pripește</small></button>
+          <button type="button" data-nivel="greu">😈 Greu<small>socotește tot</small></button>
+        </div>
+      </div>
+      <div class="carti-lobby-cutie"><p class="eticheta">Cărțile din pachet</p><div class="carti-lobby" id="carti-lobby"></div></div>
+      <button id="buton-start" class="buton principal buton-start" type="button" disabled>▶ Începe jocul</button>
+      <p id="nota-start" class="nota-start">E nevoie de 2 jucători (sau de tine și calculator).</p>
+    </div>
+  </section>
+
+  <section id="joc" class="joc-mn" hidden>
+    <div id="banner" class="banner"></div>
+    <div class="og-timp"><i id="mn-timp"></i></div>
+    <div class="mn-masa">
+      <aside id="mn-j-st" class="mn-j"></aside>
+      <div class="mn-centru"><div id="mn-tabla" class="mn-tabla"></div></div>
+      <aside id="mn-j-dr" class="mn-j"></aside>
+    </div>
+    <div class="mn-jos">
+      <div class="og-pachet"><span class="carte-spate mica"></span><span id="mn-pachet-nr"></span></div>
+      <ol id="mn-jurnal" class="mn-jurnal"></ol>
+    </div>
+    <div class="cod-colt">
+      <div class="qr-mic qr-cod"></div>
+      <p>Cod cameră<br><b class="cod-text"></b></p>
+    </div>
+  </section>
+
+  <div id="strat-anunt" class="strat" hidden></div>
+
+  <section id="final" class="final" hidden>
+    <canvas id="confetti" class="confetti"></canvas>
+    <div class="final-continut">
+      <h1 id="final-titlu" class="final-titlu"></h1>
+      <div id="podium" class="podium"></div>
+      <ol id="final-rest" class="final-rest"></ol>
+      <div class="final-butoane">
+        <button id="buton-carti" class="buton" type="button">👀 Vezi tabla</button>
+        <button id="buton-din-nou" class="buton principal" type="button">🔁 Revanșa</button>
+        <button id="buton-camera-noua" class="buton" type="button">🏠 Cameră nouă</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="reactii" class="reactii" aria-hidden="true"></div>
+
+  <div class="unelte">
+    <a id="buton-acasa" class="unealta" href="../" title="Oprește jocul și mergi la meniu">🏠</a>
+    <button id="buton-sunet" class="unealta" type="button" title="Sunet">🔊</button>
+    <button id="buton-ecran" class="unealta" type="button" title="Ecran complet">⛶</button>
+  </div>
+
+  <script src="../lib/mqtt.min.js"></script>
+  <script src="../lib/qrcode.js"></script>
+  <script src="../comun/baza.js"></script>
+  <script src="../sunet.js"></script>
+  <script src="../retea.js" data-canal="mina/v1/"></script>
+  <script src="../comun/gazda.js"></script>
+  <script src="carti.js"></script>
+  <script src="calculator.js"></script>
+  <script src="ecran.js"></script>
+</body>
+</html>

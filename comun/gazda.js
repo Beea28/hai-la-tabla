@@ -25,6 +25,8 @@ const JOC = {
   // infoVedere(j, v)     – completeaza ce vede jucatorul sus pe telefon (v.info)
   // descriereSalvare(s)  – text scurt pentru „Continuă jocul”
   // etichetaBot(j)       – ce scrie sub numele unui calculator în camera de așteptare
+  // infoLobby(j, v)      – completează ce vede jucătorul pe telefon în camera de așteptare
+  // mesaj(j, m)          – mesaje proprii ale jocului de la telefon; întoarce true dacă le-a tratat
 };
 
 const S = {
@@ -153,6 +155,7 @@ function laMesaj(conn, m) {
     if (S.faza === 'final' && j.id === S.vipId) inapoiInLobby();
     return;
   }
+  if (JOC.mesaj?.(j, m)) return;
   if (ascultator) ascultator(j, m);
 }
 
@@ -286,7 +289,12 @@ function adaugaBot(nume, avatar, nivel) {
 
 function trimiteLobby() {
   const pot = S.jucatori.length >= JOC.minJucatori;
-  aratTuturor((j) => (j.bot ? null : { tip: 'lobby', vip: j.id === S.vipId, pot, nr: S.jucatori.length, min: JOC.minJucatori }));
+  aratTuturor((j) => {
+    if (j.bot) return null;
+    const v = { tip: 'lobby', vip: j.id === S.vipId, pot, nr: S.jucatori.length, min: JOC.minJucatori };
+    JOC.infoLobby?.(j, v);
+    return v;
+  });
 }
 
 function scoateJucator(id) {

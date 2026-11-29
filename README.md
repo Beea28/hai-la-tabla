@@ -3,7 +3,7 @@
 Joc de tablă gratuit pentru 2–6 jucători. Tabla se vede pe **laptop sau TV**, iar fiecare jucător folosește **telefonul ca telecomandă**. Totul merge din browser (Chrome, Safari, Edge, Firefox), fără conturi și fără instalări.
 
 **Meniul cu toate jocurile:** https://beea28.github.io/hai-la-tabla/
-De acolo alegi unul dintre cele trei jocuri: **Hai la Tablă!**, **Țomapan** sau **Avioanele**. Pe pagina fiecărui joc, sus, e un meniu cu care treci de la un joc la altul.
+De acolo alegi unul dintre jocuri: **Hai la Tablă!**, **Țomapan**, **Avioanele**, **Oglinda** sau **Mina de aur**. Pe pagina fiecărui joc, sus, e un meniu cu care treci de la un joc la altul.
 
 **Hai la Tablă!:** https://beea28.github.io/hai-la-tabla/tabla/
 
@@ -84,6 +84,21 @@ Câștigă primul care deschide toate cele 5 cărți ale celuilalt. Dacă termin
 
 Față de plan, laptopul este arbitrul (ca la Avioanele): el ține ambele mâini și decide fiecare mutare, iar telefoanele trimit doar acțiuni. Nu e nevoie de server sau de Firebase.
 
+### ⛏️ Mina de aur (2 jucători, poate juca și calculatorul)
+**Link:** https://beea28.github.io/hai-la-tabla/mina/
+
+Joc cu tuneluri, în stilul jocurilor cu pitici-mineri, dar mai simplu și făcut pentru 2. Tabla are 9 × 7 locuri. Fiecare are intrarea lui în mină (unul în stânga, celălalt în dreapta), iar la mijloc sunt 3 comori cu fața în jos: într-una e aurul, în celelalte două doar piatră.
+1. Fiecare are 5 cărți secrete pe telefon. La rândul tău (45 de secunde) joci o carte sau arunci una, apoi tragi alta din pachet (48 de cărți).
+2. **Carte-tunel:** o pui la capătul tunelului tău. Trebuie să se potrivească cu toate cărțile vecine (tunel lângă tunel, perete lângă perete). O poți roti. Pe telefon, locurile unde merge se fac verzi; atingi locul și apeși „Pune aici”.
+3. **Fundătura** se pune la fel, dar oprește drumul. O poți pune și în fața tunelului celuilalt, ca să-l blochezi.
+4. **Acțiuni:** 💥 Târnăcop rupt (celălalt stă o tură), 🗺️ Harta (vezi în secret, pe telefon, ce e sub o comoară; pe ecranul mare se vede doar că te-ai uitat), 💣 Surpare (arunci în aer o carte-tunel de pe tablă).
+5. Când un tunel ajunge la o comoară, ea se întoarce. O comoară cu piatră rămâne pe tablă ca o răscruce, prin care se poate săpa mai departe. Cine pune cartea care ajunge la aur câștigă.
+6. Dacă se termină toate cărțile și nimeni n-a ajuns la aur, câștigă cine are tunelul mai aproape de aur (la cele mai puține cărți distanță). Dacă sunt la fel de aproape, e egalitate.
+
+Ce e mai simplu decât în jocul clasic cu mineri: nu există roluri ascunse (fiecare sapă pentru el), e o singură unealtă, iar târnăcopul rupt doar te ține pe loc o tură, fără cărți de reparat.
+
+**Singur, cu calculatorul (1 om + 1 calculator):** în camera de așteptare alegi „🤖 Ușor / Mediu / Greu”, pe laptop sau direct de pe telefon (cine a intrat primul vede butoanele sub „Începe jocul” și îl poate și scoate). La „Încă un joc” / „Revanșa”, calculatorul rămâne în cameră. Calculatorul joacă cinstit: vede tabla, cărțile lui și ce a aflat cu harta. Pentru fiecare mutare socotește câte cărți îi mai trebuie lui și câte celuilalt ca să ajungă la aur, și alege mutarea care îl apropie pe el sau îl încurcă pe celălalt (fundătură, surpare, târnăcop rupt când celălalt e aproape). În simulări, Greu bate Mediu cam de 3 ori din 4 și Ușor de peste 9 ori din 10. O partidă are în medie 11–12 ture de fiecare. Regulile lui sunt în `mina/calculator.js`, iar regulile tablei în `mina/carti.js`.
+
 ## Bine de știut
 - Laptopul și telefoanele au nevoie de internet (pot fi pe Wi-Fi diferite sau pe date mobile).
 - Dacă un telefon se blochează sau pierde semnalul, se reconectează singur. Dacă dai refresh pe laptop, apare „Continuă jocul”.
@@ -105,7 +120,7 @@ Textele (provocări, dileme, avatare) sunt în `continut.js` și se pot completa
 - `index.html`: meniul cu toate jocurile. `tabla/index.html`: pagina de început a lui Hai la Tablă!.
 - Rădăcina: Hai la Tablă! (`ecran.*`, `telefon.*`, `continut.js`), plus ce folosesc toate jocurile: `retea.js`, `sunet.js`, `comun.css`, `lib/`. Fișierele lui Hai la Tablă au rămas în rădăcină, ca să meargă în continuare codurile QR și linkurile vechi.
 - `comun/`: partea comună pentru Țomapan și Avioanele: camera, jucătorii, reconectarea, anunțurile, salvarea și podiumul (`gazda.js` pe ecranul mare, `telecomanda.js` pe telefon, `baza.js` pentru amândouă).
-- `tomapan/` și `avioane/`: fiecare joc are `index.html` (pagina de start), `ecran.html/.js`, `telefon.html/.js`, `stil.css`, iconițele lui și regulile (`tomapan/reguli.js`, `avioane/avion.js`).
+- `tomapan/`, `avioane/`, `oglinda/` și `mina/`: fiecare joc are `index.html` (pagina de start), `ecran.html/.js`, `telefon.html/.js`, `stil.css`, iconițele lui și regulile (`tomapan/reguli.js`, `avioane/avion.js`).
 - Fiecare joc folosește alt „canal” pe serverele MQTT (`data-canal` la `retea.js`), ca să nu se amestece camerele între jocuri.
 
 ## Test local
@@ -114,6 +129,6 @@ python -m http.server 8771 --directory .
 ```
 Apoi deschide http://localhost:8771/ecran.html pe calculator. Pentru telefoane trebuie HTTPS, deci testul real se face pe linkul GitHub Pages.
 
-Pentru teste automate: `telefon.html?cod=ABCD&auto&slot=1` face telefonul să joace singur; `ecran.html?rapid` scurtează anunțurile. Merge la fel și în `tomapan/` și `avioane/`.
+Pentru teste automate: `telefon.html?cod=ABCD&auto&slot=1` face telefonul să joace singur; `ecran.html?rapid` scurtează anunțurile. Merge la fel și în `tomapan/`, `avioane/`, `oglinda/` și `mina/`.
 
 După ce modifici fișierele, schimbă `CACHE` din `sw.js` (de ex. `hai-la-tabla-v4`), ca telefoanele să ia versiunea nouă. Dacă adaugi fișiere noi, trece-le și în lista `FISIERE` din `sw.js`.
